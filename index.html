@@ -8,7 +8,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
 body{background:var(--bg);color:var(--tx);font:15px system-ui,sans-serif;height:100vh;height:100dvh;overflow:hidden}
 #app{height:100%;display:flex;flex-direction:column;max-width:520px;margin:auto}
-.view{flex:1;overflow-y:auto;padding:18px 16px 90px;display:none}.view.on{display:block}
+.view{flex:1;overflow-y:auto;padding:18px 16px 100px;display:none}.view.on{display:block}
 h1{font-size:22px;font-weight:700}h2{font-size:13px;color:var(--mu);font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin:18px 0 8px}
 .card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
 .warn{border:1px solid #fbbf2455;background:#fbbf2410}
@@ -19,9 +19,9 @@ h1{font-size:22px;font-weight:700}h2{font-size:13px;color:var(--mu);font-weight:
 .grow{flex:1;min-width:0}.grow b{display:block;font-weight:600}.amt{font-weight:600}
 nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;display:flex;background:#101016;border-top:1px solid var(--card2);padding:6px 0 max(6px,env(safe-area-inset-bottom))}
 nav button{flex:1;background:none;border:0;color:var(--mu);padding:8px;font-size:11px}nav button span{display:block;font-size:20px}nav button.on{color:var(--ac)}
-.fab{position:fixed;bottom:78px;right:max(16px,calc(50% - 244px));width:58px;height:58px;border-radius:20px;background:var(--ac);color:#06210f;border:0;font-size:30px;font-weight:700;box-shadow:0 6px 20px #4ade8044}
+.fab{position:fixed;bottom:84px;right:max(16px,calc(50% - 244px));width:58px;height:58px;border-radius:20px;background:var(--ac);color:#06210f;border:0;font-size:30px;font-weight:700;box-shadow:0 6px 20px #4ade8044;z-index:2}
 .seg{display:flex;background:var(--card);border-radius:12px;padding:4px;margin:12px 0}.seg button{flex:1;padding:9px;border:0;background:none;color:var(--mu);border-radius:9px}.seg .on{background:var(--card2);color:var(--tx)}
-.sheet{position:fixed;left:0;right:0;top:0;bottom:0;background:#000a;display:none;flex-direction:column;justify-content:flex-end;z-index:5}.sheet.on{display:flex}
+.sheet{position:fixed;inset:0;background:#000a;display:none;flex-direction:column;justify-content:flex-end;z-index:5}.sheet.on{display:flex}
 .panel{background:var(--bg);width:100%;max-width:520px;margin:0 auto;border-radius:24px 24px 0 0;padding:14px 16px max(14px,env(safe-area-inset-bottom));max-height:97%;overflow:auto;text-align:center}
 .ph{display:flex;align-items:center;justify-content:space-between}.ph b{flex:1;text-align:center}.ph button{width:32px;background:none;border:0;color:var(--mu);font-size:20px}
 .disp{text-align:center;font-size:46px;font-weight:700;padding:4px 0 8px}.disp small{font-size:24px;color:var(--mu)}
@@ -31,7 +31,8 @@ nav button{flex:1;background:none;border:0;color:var(--mu);padding:8px;font-size
 input,select{width:100%;background:var(--card);border:0;border-radius:12px;padding:12px;color:var(--tx);font-size:15px;margin:4px 0}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.pad button{background:var(--card);border:0;border-radius:14px;height:54px;font-size:22px;color:var(--tx);display:flex;align-items:center;justify-content:center}.pad button:active{background:var(--card2)}
 .pri{width:100%;padding:15px;border:0;border-radius:14px;background:var(--ac);color:#06210f;font-weight:700;font-size:16px;margin-top:14px}
-.sec{width:100%;padding:13px;border:0;border-radius:14px;background:var(--card);color:var(--tx);margin-top:8px;font-size:14px}
+.sec{width:100%;padding:13px;border:0;border-radius:14px;background:var(--card2);color:var(--tx);margin-top:8px;font-size:14px}
+.tg{background:#229ed9;color:#fff;font-weight:600}
 .kv{display:flex;justify-content:space-between;padding:7px 0;font-size:14px;border-bottom:1px solid var(--card2)}.kv:last-child{border:0}
 #lock{position:fixed;inset:0;background:var(--bg);z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
 #lock.on{display:flex}.dots{display:flex;gap:14px;margin:20px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--card2)}.dots i.f{background:var(--ac)}
@@ -45,17 +46,22 @@ input,select{width:100%;background:var(--card);border:0;border-radius:12px;paddi
 <nav><button class="on" data-v="home"><span>🏠</span>Home</button><button data-v="hist"><span>🧾</span>History</button><button data-v="stats"><span>📊</span>Stats</button><button data-v="set"><span>⚙️</span>Settings</button></nav>
 </div>
 <div class="sheet" id="sh"><div class="panel" id="pn"></div></div>
-<div id="lock"><h1>Spendly</h1><p class="mu" id="lm">Enter PIN</p><div class="dots" id="dots"></div><div class="pad" id="lpad"></div><button class="sec" id="fp" style="max-width:300px;display:none" onclick="bio()">👆 Use fingerprint</button></div>
+<div id="lock"><h1>Spendly</h1><p class="mu" id="lm">Enter PIN</p><div class="dots" id="dots"></div><div class="pad" id="lpad"></div><button class="sec" id="fp" style="max-width:300px;display:none" onclick="bio()">👆 Use fingerprint</button><button class="sec" id="lc" style="max-width:300px;display:none" onclick="hideLock()">Cancel</button></div>
 <script>
 const $=s=>document.querySelector(s),K='spendly_v1';
 const COL=['#4ade80','#60a5fa','#fbbf24','#f87171','#a78bfa','#f472b6','#2dd4bf','#fb923c','#94a3b8','#34d399'];
-let S=JSON.parse(localStorage.getItem(K)||'null')||{exp:[],cats:[['Food','🍔'],['Groceries','🛒'],['Travel','🚗'],['Bills','💡'],['Rent','🏠'],['Shopping','🛍️'],['Health','💊'],['Entertainment','🎬'],['Education','📚'],['Other','📦']],budget:0,pin:null,bio:null};
 //CORE-START
 const DEF_CATS=[['Food','🍔'],['Groceries','🛒'],['Travel','🚗'],['Bills','💡'],['Rent','🏠'],['Shopping','🛍️'],['Health','💊'],['Entertainment','🎬'],['Education','📚'],['Other','📦']];
 const DEF_PAYS=()=>[{n:'UPI',f:0},{n:'UPI Lite',f:2000},{n:'Cash',f:0},{n:'Card',f:0}];
+let S;
+try{S=JSON.parse(localStorage.getItem(K)||'null')}catch(e){S=null}
+S=S||{exp:[],cats:DEF_CATS.map(c=>c.slice()),budget:0,pin:null,bio:null};
+if(!S.pays)S.pays=DEF_PAYS();
+if(!S.fund)S.fund={};
 function payload(){return{app:'spendly',version:2,exportedAt:new Date().toISOString(),expenses:S.exp,categories:S.cats,wallets:S.pays,walletByMonth:S.fund,budget:S.budget}}
 function parseBackup(t){
  let o;try{o=JSON.parse(t)}catch(e){throw new Error('This file is not valid JSON')}
+ if(!o||typeof o!=='object')throw new Error('This is not a Spendly backup');
  const legacy=!Array.isArray(o.expenses)&&Array.isArray(o.exp);
  const rawE=legacy?o.exp:o.expenses;
  if(!Array.isArray(rawE))throw new Error('This is not a Spendly backup');
@@ -78,9 +84,7 @@ function applyMerge(p){const ids=new Set(S.exp.map(e=>e.id));let add=0;
  if(!S.budget&&p.budget)S.budget=p.budget;return add}
 function applyReplace(p){S.exp=p.exp;if(p.cats.length)S.cats=p.cats;if(p.pays.length)S.pays=p.pays;S.fund=p.fund;S.budget=p.budget}
 //CORE-END
-if(!S.pays)S.pays=DEF_PAYS();
-if(!S.fund)S.fund={};
-const save=()=>localStorage.setItem(K,JSON.stringify(S));
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Storage full or blocked!')}};
 const fmt=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
 const iso=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const today=()=>iso(new Date()),cm=()=>today().slice(0,7),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -104,7 +108,7 @@ function render(){
   b=`<div class="bar"><i style="width:${Math.min(p,100)}%;background:${c}"></i></div><p class="mu" style="margin-top:8px">${p>=100?'⚠️ Budget exceeded by '+fmt(mt-S.budget):p>=80?'⚠️ '+Math.round(p)+'% used · ':''}${p<100?fmt(S.budget-mt)+' left of '+fmt(S.budget):''}</p>`}
  else b='<p class="mu" style="margin-top:8px">Set a monthly budget in Settings</p>';
  const ds=daysSince();
- const rem=S.exp.length&&(ds===null||ds>=3)?`<div class="card warn" onclick="expJ()"><b>⚠️ Backup needed</b><p class="mu" style="margin-top:4px">Last backup: ${ago()}. Tap to export now.</p></div>`:'';
+ const rem=S.exp.length&&(ds===null||ds>=3)?`<div class="card warn"><b>⚠️ Backup needed</b><p class="mu" style="margin:4px 0 8px">Last backup: ${ago()}.</p><button class="sec tg" style="margin:0" onclick="shareJ()">📤 Send backup to Telegram</button></div>`:'';
  const rec=[...S.exp].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id)).slice(0,6);
  $('#v-home').innerHTML=`<h1>Hello 👋</h1><p class="mu">${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</p>
  <div class="card" style="margin-top:16px"><p class="mu">This month</p><div class="big">${fmt(mt)}</div>${b}</div>
@@ -134,78 +138,108 @@ function stats(){
  <h2>Daily spending</h2><div class="card"><svg viewBox="0 0 ${days*10+2} 62" width="100%">${bars}</svg><p class="mu">Avg/day: ${fmt(t/days)} · Highest: ${fmt(mx)}</p></div>`:'<div class="empty">No data for this month</div>'}`;
 }
 function settings(){
- $('#v-set').innerHTML=`<h1>Settings</h1><h2>Export / import</h2><div class="card"><p class="mu" style="margin-bottom:4px">Last backup: <b style="color:var(--tx)">${ago()}</b> · ${S.exp.length} expenses</p>
- <button class="sec" onclick="expJ()">⬇ Export backup (JSON)</button>${navigator.share?'<button class="sec" onclick="shareJ()">📤 Share backup (Drive, WhatsApp…)</button>':''}<button class="sec" onclick="expC()">Export CSV (spreadsheet)</button><button class="sec" onclick="$('#imp').click()">⬆ Import backup</button><input type="file" id="imp" accept=".json,application/json" hidden onchange="impJ(this)">
- <p class="mu" style="margin-top:10px">The backup file works on any phone or laptop. Open this same app link there and import it. Your PIN is never included in the file.</p></div>
+ $('#v-set').innerHTML=`<h1>Settings</h1><h2>Backup</h2><div class="card"><p class="mu" style="margin-bottom:4px">Last backup: <b style="color:var(--tx)">${ago()}</b> · ${S.exp.length} expenses</p>
+ <button class="sec tg" onclick="shareJ()">📤 Send backup to Telegram / share</button><button class="sec" onclick="expJ()">⬇ Download backup (JSON)</button><button class="sec" onclick="expC()">Export CSV (spreadsheet)</button><button class="sec" onclick="$('#imp').click()">⬆ Import backup</button><input type="file" id="imp" hidden onchange="impJ(this)">
+ <p class="mu" style="margin-top:10px">In the share list pick Telegram, then Saved Messages. The backup works on any phone or laptop: open this same app link there and import it. Your PIN is never included.</p></div>
  <h2>Monthly budget</h2><div class="card"><input id="bg" type="number" inputmode="numeric" placeholder="e.g. 20000" value="${S.budget||''}"><button class="sec" onclick="S.budget=+$('#bg').value||0;save();render();toast('Budget saved')">Save budget</button></div>
- <h2>Wallets / payment modes</h2><div class="card"><p class="mu" style="margin-bottom:6px">Enter the amount loaded this month (e.g. UPI Lite 2000). You can change it anytime, such as after a top-up. 0 means no tracking.</p>${S.pays.map((p,i)=>`<div class="row"><div class="grow"><b>${esc(p.n)}</b></div><input type="number" inputmode="decimal" value="${fundFor(p.n,cm())||''}" placeholder="0" style="width:110px;text-align:right" onchange="setFund(${i},this.value)"><button onclick="delPay(${i})" style="background:none;border:0;color:var(--red);font-size:18px">✕</button></div>`).join('')}
+ <h2>Wallets / payment modes</h2><div class="card"><p class="mu" style="margin-bottom:6px">Enter the amount loaded this month (e.g. UPI Lite 2000). Change it anytime, such as after a top-up. 0 means no tracking.</p>${S.pays.map((p,i)=>`<div class="row"><div class="grow"><b>${esc(p.n)}</b></div><input type="number" inputmode="decimal" value="${fundFor(p.n,cm())||''}" placeholder="0" style="width:110px;text-align:right" onchange="setFund(${i},this.value)"><button onclick="delPay(${i})" style="background:none;border:0;color:var(--red);font-size:18px">✕</button></div>`).join('')}
  <div style="display:flex;gap:8px;margin-top:8px"><input id="np" placeholder="New mode (e.g. Paytm Wallet)"><button class="sec" style="width:70px;margin:4px 0" onclick="addPay()">Add</button></div></div>
  <h2>Categories</h2><div class="card">${S.cats.map((c,i)=>`<div class="row"><div class="ic">${c[1]}</div><div class="grow">${esc(c[0])}</div><button onclick="delCat(${i})" style="background:none;border:0;color:var(--red);font-size:18px">✕</button></div>`).join('')}
  <div style="display:flex;gap:8px;margin-top:8px"><input id="ne" placeholder="😀" style="width:64px;text-align:center"><input id="nn" placeholder="New category"><button class="sec" style="width:70px;margin:4px 0" onclick="addCat()">Add</button></div></div>
- <h2>Security</h2><div class="card"><button class="sec" style="margin:0" onclick="setPin()">${S.pin?'Change':'Set'} PIN</button>${S.pin?'<button class="sec" onclick="regBio()">Enable fingerprint unlock</button><button class="sec" style="color:var(--red)" onclick="S.pin=null;S.bio=null;save();render()">Remove PIN</button>':''}</div>
- <h2>Danger</h2><button class="sec" style="color:var(--red)" onclick="if(confirm('Delete ALL expenses? Export a backup first.')){S.exp=[];save();render()}">Delete all expenses</button><p class="mu" style="text-align:center;margin-top:20px">Spendly v7 · data stays on this device</p>`}
-function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--card2);padding:10px 18px;border-radius:20px;z-index:20';document.body.append(d);setTimeout(()=>d.remove(),2200)}
+ <h2>Security</h2><div class="card"><button class="sec" style="margin:0" onclick="showLock('set1')">${S.pin?'Change':'Set'} PIN</button>${S.pin?'<button class="sec" onclick="regBio()">Enable fingerprint unlock</button><button class="sec" style="color:var(--red)" onclick="S.pin=null;S.bio=null;save();render()">Remove PIN</button>':''}</div>
+ <h2>Danger</h2><button class="sec" style="color:var(--red)" onclick="if(confirm('Delete ALL expenses? Export a backup first.')){S.exp=[];save();render()}">Delete all expenses</button><p class="mu" style="text-align:center;margin-top:20px">Spendly v8 · data stays on this device</p>`}
+function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--card2);padding:10px 18px;border-radius:20px;z-index:20;max-width:90%;text-align:center';document.body.append(d);setTimeout(()=>d.remove(),2600)}
 function setFund(i,v){const n=S.pays[i].n,m=cm();v=Math.max(0,+v||0);(S.fund[m]=S.fund[m]||{})[n]=v;S.pays[i].f=v;save();render();toast('Saved ✓')}
 function addPay(){const n=$('#np').value.trim();if(!n||S.pays.some(p=>p.n==n))return;S.pays.push({n,f:0});save();render()}
 function delPay(i){if(S.pays.length>1&&confirm('Remove this mode? Old entries keep the name.')){S.pays.splice(i,1);save();render()}}
-function addCat(){const n=$('#nn').value.trim();if(!n)return;S.cats.push([n,$('#ne').value.trim()||'🏷️']);save();render()}
+function addCat(){const n=$('#nn').value.trim();if(!n||S.cats.some(c=>c[0]==n))return;S.cats.push([n,$('#ne').value.trim()||'🏷️']);save();render()}
 function delCat(i){if(S.cats.length>1&&confirm('Remove category? Existing entries keep their name.')){S.cats.splice(i,1);save();render()}}
 let cur;
 function openAdd(id){
  const e=id?S.exp.find(x=>x.id==id):null;
- cur=e?{...e,s:String(e.amt)}:{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),cat:S.cats[0][0],pay:S.pays[0].n,date:today(),note:'',s:''};cur.edit=!!e;drawAdd();$('#sh').classList.add('on')}
+ cur=e?{...e,s:String(e.amt)}:{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),cat:S.cats[0][0],pay:S.pays[0].n,date:today(),note:'',s:''};
+ cur.edit=!!e;drawAdd();$('#sh').classList.add('on')}
+function closeSh(){$('#sh').classList.remove('on')}
 function drawAdd(){
  const m=cur.date.slice(0,7);
  $('#pn').innerHTML=`<div class="ph"><span style="width:32px"></span><b>${cur.edit?'Edit':'New'} expense</b><button onclick="closeSh()">✕</button></div>
  <div class="disp"><small>₹</small>${cur.s||'0'}</div>
  <div class="lbl" style="margin-top:0">Paid with</div>
- <div class="chips">${S.pays.map((p,i)=>`<button class="chip ${p.n==cur.pay?'on':''}" onclick="cur.pay=S.pays[${i}].n;drawAdd()">${esc(p.n)}${fundFor(p.n,m)>0?' · '+fmt(fundFor(p.n,m)-spent(p.n,m)):''}</button>`).join('')}</div>
+ <div class="chips">${S.pays.map((p,i)=>`<button class="chip ${p.n==cur.pay?'on':''}" onclick="cur.pay=S.pays[${i}].n;drawAdd()">${esc(p.n)}${fundFor(p.n,m)>0?' · '+fmt(fundFor(p.n,m)-spent(p.n,m)+(cur.edit&&cur.pay==p.n&&cur.date.slice(0,7)==m?0:0)):''}</button>`).join('')}</div>
  <div class="meta"><input type="date" value="${cur.date}" onchange="cur.date=this.value||today();drawAdd()" style="flex:1"><input placeholder="Note (optional)" value="${esc(cur.note)}" oninput="cur.note=this.value" style="flex:1.3"></div>
  <div class="pad">${['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k=>`<button onclick="key('${k}')">${k}</button>`).join('')}</div>
  <div class="lbl">Category</div>
  <div class="chips">${S.cats.map((c,i)=>`<button class="chip ${c[0]==cur.cat?'on':''}" onclick="cur.cat=S.cats[${i}][0];drawAdd()">${c[1]} ${esc(c[0])}</button>`).join('')}</div>
- <button class="pri" onclick="saveE()">${cur.edit?'Update':'Save'}</button>${cur.edit?'<button class="sec" style="color:var(--red)" onclick="delE()">Delete</button>':''}`}
-function key(k){let s=cur.s;if(k=='⌫')s=s.slice(0,-1);else if(k=='.'){if(!s.includes('.'))s=(s||'0')+'.'}else{if(s.includes('.')&&s.split('.')[1].length>=2)return;if(s.length<9)s=(s=='0'?'':s)+k}cur.s=s;drawAdd()}
-function saveE(){const a=parseFloat(cur.s);if(!a){toast('Enter amount');return}
- const e={id:cur.id,amt:a,cat:cur.cat,pay:cur.pay,date:cur.date||today(),note:cur.note};
- const i=S.exp.findIndex(x=>x.id==e.id);i>=0?S.exp[i]=e:S.exp.push(e);save();closeSh();render();toast('Saved ✓')}
-function delE(){if(confirm('Delete this expense?')){S.exp=S.exp.filter(x=>x.id!=cur.id);save();closeSh();render()}}
-function closeSh(){$('#sh').classList.remove('on')}
-$('#sh').onclick=e=>{if(e.target.id=='sh')closeSh()};
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.view').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#v-'+b.dataset.v).classList.add('on')});
-function dl(n,t,m){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;document.body.append(a);a.click();a.remove()}
-const stamp=()=>{const d=new Date();return iso(d)+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')};
-function markBackup(){S.lastExport=new Date().toISOString();save();render()}
-function expJ(){dl('spendly-backup-'+stamp()+'.json',JSON.stringify(payload(),null,2),'application/json');markBackup();toast('Backup exported ✓')}
-async function shareJ(){try{const f=new File([JSON.stringify(payload(),null,2)],'spendly-backup-'+stamp()+'.json',{type:'application/json'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Spendly backup'});markBackup()}else{expJ()}}catch(e){}}
-function expC(){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';dl('spendly-expenses-'+stamp()+'.csv','Date,Category,Amount,Payment,Note\n'+[...S.exp].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>[e.date,q(e.cat),e.amt,q(e.pay),q(e.note||'')].join(',')).join('\n'),'text/csv');toast('CSV exported ✓')}
+ <button class="pri" onclick="saveExp()">${cur.edit?'Update':'Save'}</button>${cur.edit?'<button class="sec" style="color:var(--red)" onclick="delExp()">Delete expense</button>':''}`}
+function key(k){let s=cur.s;
+ if(k=='⌫')s=s.slice(0,-1);
+ else if(k=='.'){if(!s.includes('.'))s=(s||'0')+'.'}
+ else{if(s.includes('.')&&s.split('.')[1].length>=2)return;if(s.length>=9)return;s=(s=='0'?'':s)+k}
+ cur.s=s;drawAdd()}
+function saveExp(){const amt=parseFloat(cur.s);if(!(amt>0)){toast('Enter an amount');return}
+ const e={id:cur.id,amt,cat:cur.cat,pay:cur.pay,date:cur.date,note:cur.note||''};
+ const i=S.exp.findIndex(x=>x.id==e.id);if(i>=0)S.exp[i]=e;else S.exp.push(e);
+ save();closeSh();render()}
+function delExp(){if(confirm('Delete this expense?')){S.exp=S.exp.filter(x=>x.id!=cur.id);save();closeSh();render()}}
+/* ---------- backup / share ---------- */
+const bkName=()=>'spendly-backup-'+today()+'.json';
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function mark(){S.lastExport=new Date().toISOString();save();render()}
+function expJ(){dl(bkName(),new Blob([JSON.stringify(payload(),null,1)],{type:'application/json'}));mark();toast('Backup downloaded')}
+function expC(){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ const rows=['Date,Category,Payment,Amount,Note',...[...S.exp].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>[e.date,q(e.cat),q(e.pay),e.amt,q(e.note)].join(','))];
+ dl('spendly-'+today()+'.csv',new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv'}));toast('CSV downloaded')}
+function shareJ(){
+ const name=bkName(),txt=JSON.stringify(payload(),null,1);
+ let files=[];
+ try{files=[new File([txt],name,{type:'application/json'}),new File([txt],name.replace('.json','.txt'),{type:'text/plain'})]}catch(e){}
+ const f=(navigator.share&&navigator.canShare)?files.find(x=>{try{return navigator.canShare({files:[x]})}catch(e){return false}}):null;
+ if(!f){expJ();toast('Share not available here - downloaded instead. Send the file from your Files app.');return}
+ navigator.share({files:[f],title:'Spendly backup'}).then(()=>{mark();toast('Backup shared ✓')}).catch(e=>{
+  if(e&&e.name=='AbortError')return;
+  expJ();toast('Share failed ('+(e&&e.name||'error')+') - downloaded instead')})}
 let pend=null;
-function impJ(i){const f=i.files[0];i.value='';if(!f)return;f.text().then(t=>{try{pend=parseBackup(t);showImport()}catch(e){toast(e.message||'Invalid file')}})}
-function showImport(){const v=previewOf(pend);
- $('#pn').innerHTML=`<div class="ph"><span style="width:32px"></span><b>Import backup</b><button onclick="closeSh()">✕</button></div>
- <div class="card" style="margin-top:12px;text-align:left"><div class="kv"><span>Expenses in file</span><b>${v.count}</b></div><div class="kv"><span>Date range</span><b>${v.from} → ${v.to}</b></div><div class="kv"><span>Total amount</span><b>${fmt(v.total)}</b></div><div class="kv"><span>New to this device</span><b>${v.nw}</b></div><div class="kv"><span>Already here</span><b>${v.dup}</b></div>${pend.bad?`<div class="kv"><span>Skipped (invalid)</span><b>${pend.bad}</b></div>`:''}</div>
- <button class="pri" onclick="doImport('merge')">Merge (add ${v.nw} new)</button>
- <button class="sec" onclick="doImport('replace')">Replace everything on this device</button>
- <p class="mu" style="margin-top:10px">Replace first saves a safety copy of your current data.</p>`;$('#sh').classList.add('on')}
-function doImport(mode){if(!pend)return;
- if(mode=='replace'){if(!confirm('Replace all current data with this file?'))return;if(S.exp.length)dl('spendly-before-import-'+stamp()+'.json',JSON.stringify(payload(),null,2),'application/json');applyReplace(pend);toast('Replaced ✓')}
- else{const n=applyMerge(pend);toast(n+' expenses added ✓')}
+function impJ(inp){const f=inp.files[0];inp.value='';if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{try{pend=parseBackup(String(r.result));const v=previewOf(pend);
+  $('#pn').innerHTML=`<div class="ph"><span style="width:32px"></span><b>Import preview</b><button onclick="closeSh()">✕</button></div>
+  <div class="card" style="margin-top:12px;text-align:left"><div class="kv"><span>Expenses in file</span><b>${v.count}</b></div><div class="kv"><span>New to this device</span><b>${v.nw}</b></div><div class="kv"><span>Already here</span><b>${v.dup}</b></div><div class="kv"><span>Date range</span><b>${v.from} → ${v.to}</b></div><div class="kv"><span>Total amount</span><b>${fmt(v.total)}</b></div>${pend.bad?`<div class="kv"><span>Skipped invalid</span><b>${pend.bad}</b></div>`:''}</div>
+  <button class="pri" onclick="doImp('m')">Merge (keep current + add new)</button><button class="sec" style="color:var(--red)" onclick="doImp('r')">Replace everything with this file</button><button class="sec" onclick="closeSh()">Cancel</button>`;
+  $('#sh').classList.add('on')}catch(e){toast(e.message)}};
+ r.readAsText(f)}
+function doImp(m){if(!pend)return;
+ if(m=='r'){if(!confirm('Replace all current data? A safety copy is kept.'))return;try{localStorage.setItem('spendly_safety',JSON.stringify(S))}catch(e){}applyReplace(pend);toast('Replaced '+pend.exp.length+' expenses')}
+ else toast('Added '+applyMerge(pend)+' new expenses');
  pend=null;save();closeSh();render()}
-const hash=s=>{let h=5381;for(const c of s+'spendly')h=(h*33^c.charCodeAt(0))>>>0;return String(h)};
-let buf='',mode='unlock',first='';
-function lockUI(msg){$('#lm').textContent=msg;$('#dots').innerHTML=[0,1,2,3].map(i=>`<i class="${i<buf.length?'f':''}"></i>`).join('')}
-$('#lpad').innerHTML=['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>`<button onclick="lk('${k}')" ${k?'':'disabled style="visibility:hidden"'}>${k}</button>`).join('');
-function lk(k){if(k=='⌫')buf=buf.slice(0,-1);else if(buf.length<4)buf+=k;lockUI($('#lm').textContent);if(buf.length<4)return;
- setTimeout(()=>{if(mode=='unlock'){if(hash(buf)==S.pin)$('#lock').classList.remove('on');else{buf='';lockUI('Wrong PIN, try again')}}
- else if(mode=='new'){first=buf;buf='';mode='confirm';lockUI('Confirm PIN')}
- else{if(buf==first){S.pin=hash(buf);save();$('#lock').classList.remove('on');render();toast('PIN set ✓')}else{buf='';mode='new';lockUI('Did not match. Enter new PIN')}}},120)}
-function setPin(){mode='new';buf='';$('#fp').style.display='none';$('#lock').classList.add('on');lockUI('Choose a 4-digit PIN')}
-const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function regBio(){try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Spendly'},user:{id:crypto.getRandomValues(new Uint8Array(8)),name:'me',displayName:'me'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});S.bio=b64(c.rawId);save();toast('Fingerprint enabled ✓')}catch(e){alert('Fingerprint is not available on this device or browser. The PIN still works.')}}
-async function bio(){try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:ub(S.bio)}],userVerification:'required',timeout:60000}});$('#lock').classList.remove('on')}catch(e){}}
-function startLock(){if(S.pin){mode='unlock';buf='';$('#lock').classList.add('on');lockUI('Enter PIN');if(S.bio){$('#fp').style.display='block';bio()}}}
+/* ---------- PIN / fingerprint ---------- */
+const hash=async p=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('spendly'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+let L={mode:'',buf:'',first:'',msg:''};
+function showLock(mode){L={mode,buf:'',first:'',msg:''};drawLock();$('#lock').classList.add('on');if(mode=='unlock'&&S.bio)setTimeout(bio,300)}
+function hideLock(){$('#lock').classList.remove('on')}
+function drawLock(){
+ $('#lm').textContent=L.msg||{unlock:'Enter PIN',set1:'Choose a 4-digit PIN',set2:'Confirm your PIN'}[L.mode];
+ $('#dots').innerHTML=[0,1,2,3].map(i=>`<i class="${i<L.buf.length?'f':''}"></i>`).join('');
+ $('#lpad').innerHTML=['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?`<button onclick="lk('${k}')">${k}</button>`:'<span></span>').join('');
+ $('#fp').style.display=L.mode=='unlock'&&S.bio?'block':'none';
+ $('#lc').style.display=L.mode!='unlock'?'block':'none'}
+function lk(k){if(k=='⌫')L.buf=L.buf.slice(0,-1);else if(L.buf.length<4)L.buf+=k;L.msg='';drawLock();
+ if(L.buf.length==4){const v=L.buf;setTimeout(()=>lockDone(v),120)}}
+async function lockDone(v){
+ if(L.mode=='unlock'){if(await hash(v)==S.pin)hideLock();else{L.buf='';L.msg='Wrong PIN';drawLock()}}
+ else if(L.mode=='set1'){L.first=v;L.mode='set2';L.buf='';drawLock()}
+ else if(L.mode=='set2'){if(v==L.first){S.pin=await hash(v);save();hideLock();render();toast('PIN set ✓')}else{L.mode='set1';L.buf='';L.msg='PINs did not match. Try again';drawLock()}}}
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function regBio(){
+ try{if(!window.PublicKeyCredential)throw 0;
+  const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Spendly'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'spendly',displayName:'Spendly'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
+  S.bio=b64(c.rawId);save();toast('Fingerprint enabled ✓')}catch(e){toast('Fingerprint not available here')}}
+async function bio(){
+ try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:unb64(S.bio)}],userVerification:'required',timeout:60000}});hideLock()}catch(e){}}
+/* ---------- init ---------- */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+b.dataset.v))});
+render();
+if(S.pin)showLock('unlock');
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-render();startLock();
 </script></body></html>
